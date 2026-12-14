@@ -21,3 +21,7 @@
 ## 2025-05-27 - Inline Handlers Defeat Memoization
 **Learning:** Even with `React.memo`, passing an inline arrow function prop (e.g., `onClick={() => navigate(...)}`) causes the component to re-render every time because the function reference changes.
 **Action:** Use hooks (like `useNavigate`) directly inside the memoized component for navigation, or pass stable callback references using `useCallback`.
+
+## 2025-03-05 - Dependent State Double Renders
+**Learning:** Using `useEffect` to sync dependent state (e.g. updating `version` when `project` changes) triggers a second render immediately after the first, causing a "waterfall" of renders.
+**Action:** Move the synchronization logic directly into the event handler that triggers the change (e.g. `handleProjectChange`), updating both states synchronously.
