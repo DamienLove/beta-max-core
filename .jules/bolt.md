@@ -17,3 +17,7 @@
 ## 2025-03-04 - Router Tree Re-renders on Context Update
 **Learning:** Consuming a global context (that contains frequently changing data) in a parent component that wraps the entire Router causes the entire route tree to re-render on every data update, even if the active route doesn't need that data.
 **Action:** Isolate the Router or Layout tree into a memoized component (e.g., `AuthenticatedApp`) that does NOT consume the volatile context, or split the Context into Auth (stable) and Data (volatile).
+
+## 2025-05-27 - Inline Handlers Defeat Memoization
+**Learning:** Even with `React.memo`, passing an inline arrow function prop (e.g., `onClick={() => navigate(...)}`) causes the component to re-render every time because the function reference changes.
+**Action:** Use hooks (like `useNavigate`) directly inside the memoized component for navigation, or pass stable callback references using `useCallback`.
