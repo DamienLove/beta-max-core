@@ -871,6 +871,7 @@ const MissionDetail = () => {
   const navigate = useNavigate();
   const { projects, anomalies } = useApp();
   const [activeTab, setActiveTab] = useState('overview');
+  const [copied, setCopied] = useState(false);
 
   const project = useMemo(() => projects.find(p => p.id === id), [projects, id]);
   const projectAnomalies = useMemo(() => anomalies.filter(a => a.projectId === id), [anomalies, id]);
@@ -886,16 +887,14 @@ const MissionDetail = () => {
 
   const currentVersion = project.versions.find(v => v.isCurrent);
 
-  const [copied, setCopied] = useState(false);
   const handleCopyVersion = () => {
-    if (currentVersion?.version) {
-      navigator.clipboard.writeText(currentVersion.version)
-        .then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2000);
-        })
-        .catch(console.error);
-    }
+    if (!currentVersion?.version || !navigator.clipboard?.writeText) return;
+    navigator.clipboard.writeText(currentVersion.version)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(console.error);
   };
 
   return (
@@ -910,7 +909,6 @@ const MissionDetail = () => {
           whileTap={{ scale: 0.9 }}
           aria-label="Go back"
           className="absolute top-6 left-6 w-10 h-10 bg-black/50 backdrop-blur rounded-lg flex items-center justify-center text-white hover:bg-black/70 transition-colors"
-          aria-label="Go back"
           title="Go back"
         >
           <ArrowLeft className="w-5 h-5" />
@@ -1142,7 +1140,6 @@ const ReportAnomaly = () => {
             whileTap={{ scale: 0.9 }}
             aria-label="Go back"
             className="w-10 h-10 bg-surface rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-colors"
-            aria-label="Go back"
             title="Go back"
           >
             <ArrowLeft className="w-5 h-5" />
