@@ -25,3 +25,7 @@
 ## 2026-05-21 - Form Guidance & Accessibility
 **Learning:** Client-side validation that disables submit buttons without explicit "required" field indicators creates user frustration. Users shouldn't have to guess why a form is invalid.
 **Action:** Enforced a pattern of visually marking all required labels (e.g., with `*`) and added real-time character counts to open-ended text inputs to guide user expectations.
+
+## 2026-01-30 - Prototype vs Production Code Mismatch
+**Learning:** The file `PrototypeApp.tsx` appeared to be the main app, but `App.jsx` was the actual entry point mounted in `main.jsx`.
+**Action:** Trace the component tree from the entry point (`main.jsx`) before assuming a file is active.
