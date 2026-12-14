@@ -363,7 +363,7 @@ const ProjectCard = React.memo(({ project }: { project: Project }) => {
     return (
         <button
             onClick={() => navigate(`/project/${project.id}`)}
-            className="w-full text-left group bg-surface border border-white/5 rounded-xl p-1 hover:border-white/20 transition-all cursor-pointer"
+            className="w-full text-left group bg-surface border border-white/5 rounded-xl p-1 hover:border-white/20 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
             <div className="flex items-center gap-4 p-3">
                 {/* Optimized: Load smaller image (100px) for 48px display to save bandwidth */}
